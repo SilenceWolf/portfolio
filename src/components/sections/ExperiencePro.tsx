@@ -169,25 +169,49 @@ export default function ExperiencePro({ controller }: ExperienceProProps) {
             <span style={{ color: 'var(--accent1)' }}>&gt; </span>
             Projets personnels
           </h3>
-          <div className="grid md:grid-cols-2 gap-4">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
             {controller.projects.map((project) => (
               <div
                 key={project.id}
-                className="border p-4 font-mono"
+                className="border p-4 font-mono flex flex-col"
                 style={{
                   borderColor: 'rgba(26, 255, 140, 0.2)',
                   background: 'rgba(26, 255, 140, 0.03)',
                 }}
               >
-                <h4 className="font-bold mb-2" style={{ color: 'var(--accent1)' }}>
-                  {project.name}
-                </h4>
-                <p className="text-sm opacity-70 mb-3">{project.description}</p>
+                <div className="flex items-baseline justify-between gap-3 mb-1">
+                  <h4 className="font-bold" style={{ color: 'var(--accent1)' }}>
+                    {project.name}
+                  </h4>
+                  <span className="text-xs opacity-50 whitespace-nowrap">{project.year}</span>
+                </div>
+                {/* le statut en accent2 attire l'œil sur ce qui bouge en ce moment */}
+                <p
+                  className="text-xs uppercase tracking-widest mb-3"
+                  style={{ color: project.status === 'en cours' ? 'var(--accent2)' : undefined, opacity: project.status === 'en cours' ? 1 : 0.5 }}
+                >
+                  {project.status}
+                </p>
+                <p className="text-sm opacity-70 mb-3 flex-1">{project.description}</p>
+                {project.team && (
+                  <p className="text-xs opacity-50 mb-3">Avec {project.team}</p>
+                )}
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span key={tag} className="badge-terminal text-xs">{tag}</span>
                   ))}
                 </div>
+                {project.link && (
+                  <a
+                    href={project.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hoverable text-xs mt-3 hover:opacity-80 transition-opacity"
+                    style={{ color: 'var(--accent1)' }}
+                  >
+                    &gt; voir le code
+                  </a>
+                )}
               </div>
             ))}
           </div>

@@ -83,25 +83,120 @@ export const experiences: ExperienceItem[] = [
   },
 ]
 
+export type ProjectStatus = 'en cours' | 'planifié' | 'terminé'
+
 export interface ProjectItem {
   id: string
   name: string
   description: string
   tags: string[]
+  year: string
+  status: ProjectStatus
+  link?: string // dépôt public, quand il y en a un (le monorepo est privé)
+  team?: string // projets de groupe : on crédite tout le monde
 }
 
+// Du plus actif au plus ancien. Les projets « en cours » passent devant,
+// c'est ce qu'un recruteur veut voir en premier.
 export const projects: ProjectItem[] = [
+  {
+    id: 'babel',
+    name: 'Babel',
+    description:
+      "App Flutter multiplateforme qui suit automatiquement mes lectures de scans et mes anime, quel que soit le site : webview incrustée avec interception de navigation, base locale chiffrée (SQLCipher, Argon2id, AES-256-GCM), récolte de catalogues multi-sites et export chiffré entre appareils.",
+    tags: ['Flutter', 'Dart', 'SQLCipher', 'Cryptographie', 'Riverpod', 'Android'],
+    year: '2026',
+    status: 'en cours',
+  },
+  {
+    id: 'syntaxe-sortileges',
+    name: 'Syntaxe & Sortilèges',
+    description:
+      "Jeu narré pour apprendre un langage de programmation ou une langue vivante : un monde par piste, mini-jeux variés dont un mode rythmique façon Guitar Hero, répétition espacée et niveau adapté. En phase de conception, plan maître et ateliers de design en cours.",
+    tags: ['Game design', 'Pédagogie', 'Web', 'Narration'],
+    year: '2026',
+    status: 'planifié',
+  },
+  {
+    id: 'claude-agents',
+    name: 'Écosystème d\'agents IA',
+    description:
+      "Une centaine d'agents experts pour Claude Code, organisés en pôles (dev par langage, UX, cybersécurité, infra, data/IA, compta, RGPD…) avec un pipeline d'orchestration : cadrage de la demande, composition de l'équipe, dispatch et synthèse. Conventions par langage et skills versionnés.",
+    tags: ['IA', 'Agents', 'Claude Code', 'Automatisation', 'Markdown'],
+    year: '2026',
+    status: 'en cours',
+  },
+  {
+    id: 'guitarholic',
+    name: 'Six-String Hangover',
+    description:
+      "Jeu d'aventure rythmique en Python/Pygame : on incarne une rockstar sur le déclin qui enchaîne concerts en mode rythme à 4 lanes, combats au tour par tour, exploration d'une ville, dialogues à choix et boutique. Architecture MVC, sauvegarde de progression.",
+    tags: ['Python', 'Pygame', 'MVC', 'Game design'],
+    year: '2026',
+    status: 'en cours',
+  },
+  {
+    id: 'crawler',
+    name: 'Web Crawler Toolbox',
+    description:
+      "Crawler Python généraliste : une URL et une classe CSS suffisent pour extraire textes, liens, tableaux, médias et formulaires en CSV. Extracteurs pluggables (pattern Strategy), bascule automatique sur Playwright pour les sites JavaScript, API FastAPI + WebSocket pour suivre un crawl en direct.",
+    tags: ['Python', 'Playwright', 'FastAPI', 'WebSocket', 'Scraping'],
+    year: '2026',
+    status: 'terminé',
+  },
+  {
+    id: 'tools-dashboard',
+    name: 'Tools Dashboard',
+    description:
+      "Interface web unifiée de mes outils, à commencer par le crawler : assistant en 5 étapes (URL, détection des champs, sélecteurs, répétition, suivi en direct), logs en streaming, sessions sauvegardées et rejouables, fond 3D en React Three Fiber.",
+    tags: ['Next.js', 'TypeScript', 'React Three Fiber', 'Tailwind', 'zustand'],
+    year: '2026',
+    status: 'terminé',
+  },
+  {
+    id: 'portfolio',
+    name: 'Ce portfolio',
+    description:
+      "Site que vous lisez : Next.js 15 en export statique, Three.js, GSAP et Framer Motion, huit thèmes visuels qui s'enchaînent au scroll, architecture MVC. Publié sur GitHub Pages par une chaîne monorepo privé → dépôt public → workflow de déploiement.",
+    tags: ['Next.js', 'TypeScript', 'Three.js', 'GSAP', 'GitHub Actions'],
+    year: '2026',
+    status: 'en cours',
+    link: 'https://github.com/SilenceWolf/portfolio',
+  },
+  {
+    id: 'macrostudio',
+    name: 'MacroStudio',
+    description:
+      "Enregistreur et lecteur de macros souris + clavier avec le timing réel (trajets, clics, molette, touches), interface Tkinter, gestion de la mise à l'échelle Windows pour des coordonnées exactes.",
+    tags: ['Python', 'Tkinter', 'pynput', 'Automatisation'],
+    year: '2026',
+    status: 'terminé',
+  },
+  {
+    id: 'equirank',
+    name: 'EquiRank Elite',
+    description:
+      "Projet de fin d'études mené à six : plateforme de classement équestre construite sur les données publiques de la Fédération Française d'Équitation, collectées avec mon crawler puis consolidées et visualisées.",
+    tags: ['Python', 'Scraping', 'Web', 'Data', 'Travail d\'équipe'],
+    year: '2026',
+    status: 'terminé',
+    team: "Karlotta Martin · Mathéo Isidoro · Mattéo D'Andrea · Melvin Bandeira · Yohan Cana",
+  },
   {
     id: 'chip8',
     name: 'Interpréteur Chip-8',
     description: 'Émulateur de la machine virtuelle Chip-8 écrit en Python.',
     tags: ['Python', 'Émulation'],
+    year: '2024',
+    status: 'terminé',
   },
   {
     id: 'recrutement',
     name: 'Plateforme de recrutement web',
     description: 'Auth avec hachage, base de données relationnelle, upload de fichiers.',
     tags: ['Web', 'Auth', 'BDD', 'Upload'],
+    year: '2024',
+    status: 'terminé',
   },
 ]
 
