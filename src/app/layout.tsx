@@ -4,6 +4,7 @@
 // ============================================================
 
 import type { Metadata } from 'next'
+import { identity } from '@/lib/data'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -11,7 +12,7 @@ export const metadata: Metadata = {
   description:
     'Portfolio de Louis Guillory (Silence Wolf) — Apprenti Ingénieur, Dev & Créatif, CY Tech.',
   keywords: ['portfolio', 'ingénieur', 'développeur', 'CY Tech', 'Louis Guillory'],
-  authors: [{ name: 'Louis Guillory', url: 'mailto:louis.guillory@edu.esiee-it.fr' }],
+  authors: [{ name: 'Louis Guillory', url: `mailto:${identity.email}` }],
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

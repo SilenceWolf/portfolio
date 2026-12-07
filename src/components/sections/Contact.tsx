@@ -220,6 +220,18 @@ export default function Contact({ controller }: ContactProps) {
               </a>
             </div>
 
+            {/* Email école */}
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest opacity-50 mb-2">Email école</p>
+              <a
+                href={`mailto:${controller.email_school}`}
+                className="hoverable font-mono text-sm hover:opacity-80 transition-opacity"
+                style={{ color: 'var(--text)' }}
+              >
+                {controller.email_school}
+              </a>
+            </div>
+
             {/* Liens sociaux */}
             <div>
               <p className="font-mono text-xs uppercase tracking-widest opacity-50 mb-4">Réseaux</p>

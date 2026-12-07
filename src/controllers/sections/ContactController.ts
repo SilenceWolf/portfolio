@@ -21,6 +21,7 @@ export class ContactController extends SectionController {
 
   readonly section_title = 'Me contacter'
   readonly email = identity.email
+  readonly email_school = identity.email_school
 
   // Les liens sociaux — href à remplir quand les profils existent
   readonly social_links: SocialLink[] = [

@@ -12,7 +12,9 @@ export const identity = {
   alias: 'Silence Wolf',
   tagline: 'Apprenti Ingénieur · Dev & Créatif · CY Tech',
   location: 'Roissy-en-France (95)',
-  email: 'louis.guillory@edu.esiee-it.fr',
+  email: 'louis.guillory.0904@gmail.com',
+  // adresse CY Tech, pour les contacts côté école
+  email_school: 'louis.guillory@etu.cyu.fr',
 }
 
 export interface ExperienceItem {
