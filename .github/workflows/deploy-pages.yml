@@ -40,30 +40,46 @@ jobs:
         with:
           persist-credentials: false
 
-      # version lue dans le champ packageManager de package.json (épinglée + hash)
-      - name: Installer pnpm
-        uses: pnpm/action-setup@41ff72655975bd51cab0327fa583b6e92b6d3061 # v4.2.0
-
-      # pas de « cache: pnpm » ici : cette option fait planter setup-node sur ce
-      # dépôt (run 47729424973) et l'install ne prend que 20 s de toute façon
       - name: Installer Node
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
 
+      # pnpm/action-setup « réussissait » sans rien mettre dans le PATH (runs 1
+      # à 4 : exit 127). On installe donc à la main, depuis /tmp pour que le
+      # .npmrc du projet (engine-strict, refus de npm) ne s'applique pas à ce
+      # bootstrap. La version vient du champ packageManager, hash retiré.
+      - name: Installer pnpm
+        run: |
+          version=$(node -p "require('./package.json').packageManager.split('@')[1].split('+')[0]")
+          (cd /tmp && npm install -g "pnpm@${version}" --ignore-scripts)
+          echo "::notice title=Outils::node $(node -v) · pnpm $(pnpm -v)"
+
       - name: Configurer Pages
         id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
 
+      # les logs ne sont lisibles qu'en étant connecté : en cas d'échec on
+      # recopie la fin de la sortie dans une annotation, visible publiquement
       - name: Dépendances (lockfile strict, scripts d'install bloqués par pnpm-workspace.yaml)
-        run: pnpm install --frozen-lockfile
+        run: |
+          set -o pipefail
+          if ! pnpm install --frozen-lockfile 2>&1 | tee /tmp/install.log; then
+            echo "::error title=pnpm install::$(tail -c 1500 /tmp/install.log | tr -s '[:space:]' ' ')"
+            exit 1
+          fi
 
       # base_path vaut « /portfolio » pour un site de projet, « » pour un site
       # utilisateur (dépôt silencewolf.github.io) : pas de valeur en dur ici
       - name: Build statique
         env:
           NEXT_PUBLIC_BASE_PATH: ${{ steps.pages.outputs.base_path }}
-        run: pnpm build
+        run: |
+          set -o pipefail
+          if ! pnpm build 2>&1 | tee /tmp/build.log; then
+            echo "::error title=pnpm build::$(tail -c 1500 /tmp/build.log | tr -s '[:space:]' ' ')"
+            exit 1
+          fi
 
       - name: Publier l'artefact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
