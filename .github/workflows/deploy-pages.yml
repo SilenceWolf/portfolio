@@ -11,8 +11,8 @@
 # dans « portfolio ».
 #
 # Prérequis (une seule fois) : dépôt portfolio → Settings → Pages →
-# Source = « GitHub Actions ». configure-pages tente de l'activer tout seul
-# (enablement), mais si le job échoue sur ce point, c'est ça.
+# Source = « GitHub Actions ». Le jeton du workflow n'a pas les droits admin
+# pour l'activer lui-même (run 2 l'a prouvé), donc c'est à faire à la main.
 
 name: Deploy GitHub Pages
 
@@ -54,8 +54,6 @@ jobs:
       - name: Configurer Pages
         id: pages
         uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
-        with:
-          enablement: true
 
       - name: Dépendances (lockfile strict, scripts d'install bloqués par pnpm-workspace.yaml)
         run: pnpm install --frozen-lockfile
