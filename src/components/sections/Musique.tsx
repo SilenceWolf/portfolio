@@ -8,6 +8,7 @@
 import { useRef } from 'react'
 import { motion } from 'framer-motion'
 import BaseSection from '@/components/base/BaseSection'
+import { assetUrl } from '@/lib/assets'
 import type { MusiqueController } from '@/controllers/sections/MusiqueController'
 
 interface MusiqueProps {
@@ -114,7 +115,7 @@ export default function Musique({ controller }: MusiqueProps) {
     >
       {/* Paysage japonais — tons roses chauds, parfait pour l'ambiance lo-fi */}
       <img
-        src="/bg-musique-japon.jpg"
+        src={assetUrl('/bg-musique-japon.jpg')}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"

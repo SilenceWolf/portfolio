@@ -26,9 +26,19 @@ export class ContactController extends SectionController {
   // Les liens sociaux — href à remplir quand les profils existent
   readonly social_links: SocialLink[] = [
     { label: 'Email', href: `mailto:${identity.email}`, icon: 'mail' },
-    { label: 'GitHub', href: '#', icon: 'github' },
+    { label: 'GitHub', href: 'https://github.com/SilenceWolf', icon: 'github' },
     { label: 'LinkedIn', href: '#', icon: 'linkedin' },
   ]
+
+  // Remplace l'API d'envoi qu'un site statique ne peut pas avoir : le visiteur
+  // repart avec un mail pré-rempli dans sa propre messagerie.
+  buildMailto(from: { name: string; email: string; message: string }): string {
+    const subject = encodeURIComponent(`[Portfolio] Message de ${from.name}`)
+    const body = encodeURIComponent(`${from.message}
+
+— ${from.name} (${from.email})`)
+    return `mailto:${this.email}?subject=${subject}&body=${body}`
+  }
 }
 
 export const contactController = new ContactController()

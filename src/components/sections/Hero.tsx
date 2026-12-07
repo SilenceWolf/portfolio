@@ -11,6 +11,7 @@ import { motion } from 'framer-motion'
 import { useGSAP } from '@gsap/react'
 import gsap from 'gsap'
 import BaseSection from '@/components/base/BaseSection'
+import { assetUrl } from '@/lib/assets'
 import type { HeroController } from '@/controllers/sections/HeroController'
 
 // SSR: false parce que Three.js a besoin du DOM/WebGL — pas disponible côté serveur
@@ -95,7 +96,7 @@ export default function Hero({ controller }: HeroProps) {
     <BaseSection ref={section_ref} id={controller.id} theme={controller.theme.name} className="flex items-center justify-center">
       {/* Fond pixel art cyberpunk — image de base, très sombre */}
       <img
-        src="/bg-hero-cyberpunk.gif"
+        src={assetUrl('/bg-hero-cyberpunk.gif')}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover z-0"

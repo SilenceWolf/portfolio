@@ -53,14 +53,12 @@ export default function Contact({ controller }: ContactProps) {
   const [form_state, setFormState] = useState<FormState>('idle')
   const [form_data, setFormData] = useState<FormData>({ name: '', email: '', message: '' })
 
-  // En prod, il faudra brancher ça sur une API route Next.js.
-  // Pour l'instant, on simule l'envoi avec un faux délai.
-  const handleSubmit = async (e: React.FormEvent) => {
+  // Pas de serveur derrière un site statique (GitHub Pages) : on ouvre le client
+  // mail du visiteur avec le message déjà rempli. Simple, et ça marche partout.
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
     setFormState('loading')
-
-    // TODO : remplacer par un fetch vers /api/contact
-    await new Promise((resolve) => setTimeout(resolve, 1500))
+    window.location.href = controller.buildMailto(form_data)
     setFormState('sent')
   }
 
@@ -192,10 +190,10 @@ export default function Contact({ controller }: ContactProps) {
                   className="text-center py-12"
                 >
                   <p className="font-mono text-2xl mb-4" style={{ color: 'var(--accent1)' }}>
-                    ✓ Message envoyé
+                    ✓ Message prêt dans votre messagerie
                   </p>
                   <p className="font-mono text-sm opacity-60">
-                    Je vous répondrai dans les plus brefs délais.
+                    Il ne reste qu'à cliquer sur Envoyer. Je vous répondrai rapidement.
                   </p>
                 </motion.div>
               )}

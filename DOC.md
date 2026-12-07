@@ -104,6 +104,12 @@ Le scroll natif n'a pas assez d'inertie pour l'ambiance recherchée. Lenis ajout
 
 Three.js et @react-three/fiber dépendent de WebGL et du DOM — aucun de ces deux n'existe côté serveur. `dynamic(() => import(...), { ssr: false })` fait en sorte que le composant ne soit jamais rendu côté serveur, évitant les erreurs d'hydratation.
 
+### Pourquoi un export statique plutôt qu'un serveur Next ?
+
+Le portfolio n'a ni API ni donnée dynamique : tout est dans `data.ts` au build. Un export statique s'héberge gratuitement sur GitHub Pages, sans compte tiers, et ne peut pas tomber. Le prix : pas d'API route, donc le formulaire de contact construit un `mailto:` pré-rempli (`ContactController.buildMailto`) au lieu d'envoyer lui-même.
+
+Le sous-chemin `/portfolio` imposé par Pages est géré par `NEXT_PUBLIC_BASE_PATH` : `next.config.ts` le passe à `basePath`, et `assetUrl()` (`src/lib/assets.ts`) le préfixe sur les `<img>` que Next ne touche pas.
+
 ### CSS custom properties vs Tailwind
 
 Tailwind gère la mise en page (grid, flex, spacing, responsive). Les couleurs et variables de thème passent par des CSS custom properties (`--bg`, `--accent1`, etc.) pour pouvoir être overridées section par section via `data-theme` sans générer des milliers de classes utilitaires Tailwind.

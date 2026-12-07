@@ -8,6 +8,7 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 import BaseSection from '@/components/base/BaseSection'
+import { assetUrl } from '@/lib/assets'
 import type { SportController } from '@/controllers/sections/SportController'
 
 interface SportProps {
@@ -101,7 +102,7 @@ export default function Sport({ controller }: SportProps) {
       {/* Fond cyberpunk-japon — la transition visuelle colle parfaitement
           avec les arts martiaux : urbain + nature japonaise */}
       <img
-        src="/bg-skills-transition.gif"
+        src={assetUrl('/bg-skills-transition.gif')}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"

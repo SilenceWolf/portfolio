@@ -8,6 +8,7 @@
 import { useRef, useMemo } from 'react'
 import { motion } from 'framer-motion'
 import BaseSection from '@/components/base/BaseSection'
+import { assetUrl } from '@/lib/assets'
 import type { CultureController } from '@/controllers/sections/CultureController'
 import type { InterestItem } from '@/lib/data'
 
@@ -127,7 +128,7 @@ function InterestCard({ item, index }: { item: InterestItem; index: number }) {
       {item.preview && (
         <div className="mb-3 rounded overflow-hidden" style={{ border: '1px solid rgba(201,168,76,0.2)' }}>
           <img
-            src={item.preview}
+            src={assetUrl(item.preview)}
             alt={`Illustration — ${item.title}`}
             className="w-full h-auto"
           />
@@ -168,7 +169,7 @@ export default function CultureJaponaise({ controller }: CultureJapanaiseProps) 
     >
       {/* Ruelle de Tokyo — pixel art animé en fond */}
       <img
-        src="/bg-culture-tokyo.gif"
+        src={assetUrl('/bg-culture-tokyo.gif')}
         alt=""
         aria-hidden="true"
         className="absolute inset-0 w-full h-full object-cover"

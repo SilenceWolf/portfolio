@@ -11,7 +11,15 @@ pnpm -v   # 12 ou plus
 
 Si Node n'est pas installé : https://nodejs.org (prendre la version LTS)
 
-Si pnpm n'est pas installé : https://pnpm.io/installation — le dépôt refuse volontairement `npm` (voir [Sécurité des dépendances](./README.md#sécurité-des-dépendances)).
+Si pnpm n'est pas installé : https://pnpm.io/installation. Sans rien installer, Corepack (livré avec Node) suffit, mais il refuse le hash du champ `packageManager`, d'où la variable :
+
+```powershell
+$env:COREPACK_ENABLE_PROJECT_SPEC = "0"; corepack pnpm@12.9.1 install --frozen-lockfile
+```
+
+Ensuite remplacer `pnpm` par `corepack pnpm@12.9.1` dans les commandes ci-dessous.
+
+Si pnpm n'est pas installé via le site : https://pnpm.io/installation — le dépôt refuse volontairement `npm` (voir [Sécurité des dépendances](./README.md#sécurité-des-dépendances)).
 
 ---
 

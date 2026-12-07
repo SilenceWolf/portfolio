@@ -8,11 +8,50 @@ Ce dossier contient la feuille de route du portfolio (`portfolio-plan.md`), le g
 
 ## Table des matières
 
+0. [Hébergement GitHub Pages (en place)](#0-hébergement-github-pages-en-place)
 1. [Prérequis](#1-prérequis)
-2. [Déploiement gratuit sur Vercel (recommandé)](#2-déploiement-gratuit-sur-vercel-recommandé)
+2. [Déploiement gratuit sur Vercel (alternative)](#2-déploiement-gratuit-sur-vercel-alternative)
 3. [Déploiement gratuit sur Netlify (alternative)](#3-déploiement-gratuit-sur-netlify-alternative)
 4. [Hébergement sur ta propre machine avec Docker](#4-hébergement-sur-ta-propre-machine-avec-docker)
 5. [Nom de domaine gratuit](#5-nom-de-domaine-gratuit)
+
+---
+
+## 0. Hébergement GitHub Pages (en place)
+
+C'est l'hébergement actuel : **https://silencewolf.github.io/portfolio/**. Gratuit, sans compte tiers, et le dépôt `portfolio` est déjà sur GitHub.
+
+Le site est exporté en HTML statique (`output: 'export'` dans `next.config.ts`), donc aucune API route ni rendu serveur : le formulaire de contact ouvre un mail pré-rempli au lieu d'appeler un backend.
+
+### Chaîne de publication
+
+```
+commit dans PROJET_PERSO (Siteweb/portfolio/)
+  → push sur main
+  → sync-portfolio.yml extrait le dossier et le pousse sur SilenceWolf/portfolio
+  → .github/workflows/deploy-pages.yml (à la racine du dépôt portfolio) build + déploie
+  → https://silencewolf.github.io/portfolio/
+```
+
+Le workflow Pages vit dans `Siteweb/portfolio/.github/workflows/` : inerte dans le monorepo (GitHub ne lit que le `.github` racine), actif une fois synchronisé à la racine de `portfolio`.
+
+### Mise en place (une seule fois)
+
+1. Dépôt `portfolio` → **Settings → Pages → Build and deployment → Source : GitHub Actions**. Le workflow tente de l'activer lui-même (`enablement: true`), mais vérifier.
+2. Dépôt `PROJET_PERSO` → **Settings → Secrets → Actions** : le secret `PORTFOLIO_PUSH_TOKEN` doit être valide (token fine-grained, Contents RW sur `portfolio`, expiration ≤ 1 an). Sans lui la synchro échoue et Pages ne voit rien.
+3. Pousser un commit touchant `Siteweb/portfolio/` sur `main`, puis suivre **Actions** dans les deux dépôts.
+
+### Le sous-chemin /portfolio
+
+Un site de projet GitHub Pages vit sous `https://<user>.github.io/<repo>/`. Next ne préfixe que `next/link` et `next/image` ; nos fonds sont des `<img>` classiques, donc ils passent par `assetUrl()` (`src/lib/assets.ts`) qui ajoute `NEXT_PUBLIC_BASE_PATH`. Cette variable est fournie par `actions/configure-pages` au build ; en local elle est vide et tout fonctionne à la racine.
+
+Pour tester le build Pages en local :
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/portfolio pnpm build   # sortie dans out/
+```
+
+Pour avoir le site à la racine (`https://silencewolf.github.io/`), renommer le dépôt en `silencewolf.github.io` : `configure-pages` renverra un base_path vide, rien d'autre à changer.
 
 ---
 
@@ -63,9 +102,9 @@ Références : [CSA AD-2026-009](https://www.csa.gov.sg/alerts-and-advisories/ad
 
 ---
 
-## 2. Déploiement gratuit sur Vercel (recommandé)
+## 2. Déploiement gratuit sur Vercel (alternative)
 
-Vercel est la plateforme officielle de Next.js. Hébergement gratuit, HTTPS automatique, CDN mondial.
+Gardé pour mémoire : GitHub Pages est l'hébergement en place. Vercel est la plateforme officielle de Next.js. Hébergement gratuit, HTTPS automatique, CDN mondial.
 
 ### Étape 1 — Préparer le projet Next.js
 
