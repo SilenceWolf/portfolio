@@ -12,7 +12,6 @@ export const identity = {
   alias: 'Silence Wolf',
   tagline: 'Apprenti Ingénieur · Dev & Créatif · CY Tech',
   location: 'Roissy-en-France (95)',
-  phone: '06.59.34.62.14',
   email: 'louis.guillory@edu.esiee-it.fr',
 }
 

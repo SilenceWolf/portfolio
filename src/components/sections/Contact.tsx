@@ -220,18 +220,6 @@ export default function Contact({ controller }: ContactProps) {
               </a>
             </div>
 
-            {/* Téléphone */}
-            <div>
-              <p className="font-mono text-xs uppercase tracking-widest opacity-50 mb-2">Téléphone</p>
-              <a
-                href={`tel:${controller.phone.replace(/\./g, '')}`}
-                className="hoverable font-mono text-sm hover:opacity-80 transition-opacity"
-                style={{ color: 'var(--text)' }}
-              >
-                {controller.phone}
-              </a>
-            </div>
-
             {/* Liens sociaux */}
             <div>
               <p className="font-mono text-xs uppercase tracking-widest opacity-50 mb-4">Réseaux</p>
